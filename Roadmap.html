@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171714">
+<title>The Legend Of Blacksmith — Долгосрочное развитие</title>
+<style>
+  :root {
+    --bg: #171714;
+    --panel: #22221e;
+    --panel-2: #292923;
+    --text: #eee9dc;
+    --muted: #aaa596;
+    --gold: #d7ad62;
+    --gold-soft: #8e7040;
+    --line: #514633;
+    --green: #8eaa86;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(215,173,98,.12), transparent 42%),
+      var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { width: min(940px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0 90px; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .2em; font-size: .75rem;
+    color: var(--gold); font-weight: 700;
+  }
+  header { text-align: center; margin-bottom: 66px; animation: rise .8s ease both; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500; font-size: clamp(2.2rem, 6vw, 4.25rem);
+    line-height: 1.12; margin: 16px 0 18px;
+  }
+  .subtitle { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 1.05rem; }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 28px auto 0; color: var(--gold); }
+  .ornament::before, .ornament::after { content: ""; height: 1px; width: 72px; background: linear-gradient(90deg, transparent, var(--gold-soft)); }
+  .ornament::after { transform: scaleX(-1); }
+  .intro {
+    background: linear-gradient(135deg, rgba(215,173,98,.09), rgba(255,255,255,.015));
+    border: 1px solid rgba(215,173,98,.23); border-radius: 18px;
+    padding: 24px 28px; margin-bottom: 54px;
+  }
+  .intro strong { color: var(--gold); font-weight: 600; }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; top: 8px; bottom: 12px; left: 23px;
+    width: 1px; background: linear-gradient(var(--gold-soft), rgba(81,70,51,.18));
+  }
+  .phase {
+    position: relative; padding-left: 72px; margin: 0 0 28px;
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+  }
+  .phase.visible { opacity: 1; transform: translateY(0); }
+  .marker {
+    position: absolute; left: 9px; top: 25px; width: 29px; height: 29px;
+    border-radius: 50%; border: 1px solid var(--gold);
+    background: var(--bg); display: grid; place-items: center;
+    box-shadow: 0 0 0 5px rgba(215,173,98,.05);
+  }
+  .marker::after { content: ""; width: 7px; height: 7px; background: var(--gold); border-radius: 50%; }
+  .card {
+    border: 1px solid rgba(255,255,255,.07); border-radius: 16px;
+    background: linear-gradient(145deg, var(--panel), rgba(34,34,30,.76));
+    padding: 25px 28px; transition: border-color .25s, transform .25s, background .25s;
+  }
+  .phase.visible .card:hover { transform: translateY(-3px); border-color: rgba(215,173,98,.35); background: var(--panel-2); }
+  .number { color: var(--gold); font-size: .78rem; font-weight: 700; letter-spacing: .14em; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 500; line-height: 1.3; margin: 8px 0 12px; }
+  .card p { margin: 0; color: #c7c1b4; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tag {
+    font-size: .75rem; color: #d9c7a1; border: 1px solid rgba(215,173,98,.2);
+    border-radius: 999px; padding: 4px 10px; background: rgba(215,173,98,.055);
+  }
+  footer { margin-top: 56px; text-align: center; color: var(--muted); font-size: .9rem; }
+  footer .small-mark { color: var(--gold); font-size: 1.15rem; display: block; margin-bottom: 10px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) {
+    .wrap { padding-top: 48px; }
+    header { margin-bottom: 42px; }
+    .intro { padding: 20px; }
+    .phase { padding-left: 56px; }
+    .timeline::before { left: 15px; }
+    .marker { left: 1px; }
+    .card { padding: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    .phase { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">The Legend Of Blacksmith</div>
+    <h1>Путь развития<br>кузнечного дела</h1>
+    <p class="subtitle">Долгосрочное видение проекта — от небольшой кузни до полноценной ремесленной мастерской, наполненной историями, возможностями и жизнью.</p>
+    <div class="ornament" aria-hidden="true">✦</div>
+  </header>
+
+  <section class="intro">
+    <strong>Это ориентир развития, а не список обещанных сроков.</strong>
+    <p>Пункты отражают направления, которые планируется постепенно раскрывать после создания базовой демо-версии. Детали и приоритеты могут меняться по мере разработки.</p>
+  </section>
+
+  <section class="timeline" aria-label="Этапы долгосрочного развития">
+    <article class="phase">
+      <span class="marker" aria-hidden="true"></span>
+      <div class="card">
+        <div class="number">НАПРАВЛЕНИЕ I</div>
+        <h2>От кузни к ремесленному предприятию</h2>
+        <p>Полноценная система развития кузни: покупка новых хранилищ и расширение рабочих зон, постепенное превращение мастерской в производственную ремесленную лавку. В перспективе — собственные продавцы и рабочие, которые помогут управлять растущим делом.</p>
+        <div class="keywords"><span class="tag">Расширение кузни</span><span class="tag">Хранилища</span><span class="tag">Рабочие и продавцы</span></div>
+      </div>
+    </article>
+
+    <article class="phase">
+      <span class="marker" aria-hidden="true"></span>
+      <div class="card">
+        <div class="number">НАПРАВЛЕНИЕ II</div>
+        <h2>Путь от материала до готового товара</h2>
+        <p>Проработанная производственная цепочка, в которой исходные материалы проходят несколько этапов обработки. Результат будет зависеть от материала, мастерства и уровня изделия — с разными вариантами качества и ценности готового товара.</p>
+        <div class="keywords"><span class="tag">Материалы</span><span class="tag">Производство</span><span class="tag">Качество изделий</span></div>
+      </div>
+    </article>
+
+    <article class="phase">
+      <span class="marker" aria-hidden="true"></span>
+      <div class="card">
+        <div class="number">НАПРАВЛЕНИЕ III</div>
+        <h2>Истории людей, а не просто посетителей</h2>
+        <p>Сюжетное развитие персонажей и их личных историй. Знакомство с героями, их решениями и переживаниями должно постепенно вызывать у игрока понимание, эмоциональный интерес и желание узнать, чем закончится их путь.</p>
+        <div class="keywords"><span class="tag">Персонажи</span><span class="tag">Сюжетные линии</span><span class="tag">Эмоциональная связь</span></div>
+      </div>
+    </article>
+
+    <article class="phase">
+      <span class="marker" aria-hidden="true"></span>
+      <div class="card">
+        <div class="number">НАПРАВЛЕНИЕ IV</div>
+        <h2>События и новые возможности</h2>
+        <p>Дополнительные события и активности, в которых игрок сможет использовать накопленные материалы и предметы не только для торговли. Такие вложения будут открывать новые функции, улучшения и необычные возможности для кузни.</p>
+        <div class="keywords"><span class="tag">Ивенты</span><span class="tag">Расход ресурсов</span><span class="tag">Новые функции</span></div>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span class="small-mark">✦</span>
+    <div>Развитие проекта продолжается.</div>
+    <div>Каждый этап — ещё один шаг к живому миру кузнечного дела.</div>
+  </footer>
+</main>
+<script>
+  const phases = document.querySelectorAll('.phase');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const index = [...phases].indexOf(entry.target);
+        entry.target.style.transitionDelay = `${Math.max(0, index) * 110}ms`;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14 });
+  phases.forEach((phase) => observer.observe(phase));
+</script>
+</body>
+</html>
